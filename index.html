@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Sadik Vali G — Entry-Level DevOps Engineer specializing in CI/CD pipelines, DevSecOps, Docker, Kubernetes, Jenkins, SonarQube, Trivy, and AWS EC2." />
+  <meta name="theme-color" content="#05080f" />
+  <meta property="og:title" content="Sadik Vali G | DevOps & DevSecOps Engineer" />
+  <meta property="og:description" content="CI/CD pipelines, DevSecOps automation, containers, cloud infrastructure, and interactive 3D pipeline visualizations." />
+  <meta property="og:type" content="website" />
+  <title>Sadik Vali G | DevOps &amp; DevSecOps Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Interactive 3D Particle & Network Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--emerald" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="#hero" class="brand" aria-label="Sadik Vali G Home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">SADIK<span class="accent">.DEVOPS</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#pipelines">Pipelines</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:+917406610656" class="icon-btn" title="Call +91 7406610656" aria-label="Call Sadik Vali G">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/917406610656?text=Hi%20Sadik%2C%20I%20saw%20your%20DevOps%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="icon-btn" title="WhatsApp: +91 7406610656" aria-label="Chat with Sadik on WhatsApp">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2a9.94 9.94 0 0 0-8.49 15.13L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm0 18.18a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.97.78.79-2.89-.2-.3a8.25 8.25 0 1 1 6.88 3.74Zm4.52-6.18c-.25-.12-1.47-.73-1.7-.81s-.39-.12-.56.12-.64.81-.79.98-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.45 7.45 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5s.25-.29.37-.43a1.7 1.7 0 0 0 .25-.41.45.45 0 0 0-.02-.43c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.47a.91.91 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.82 4.82 0 0 0 1 2.55 11 11 0 0 0 4.22 3.73 14.3 14.3 0 0 0 1.4.52 3.38 3.38 0 0 0 1.55.1 2.54 2.54 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.11-.22-.17-.47-.29Z"/>
+          </svg>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=DevOps%20Opportunity%20%E2%80%94%20Sadik%20Vali%20G" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Email gosaripallisadikvalli@gmail.com in Gmail" aria-label="Email Sadik Vali G in Gmail">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </a>
+        <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub: G-Sadik" aria-label="GitHub profile">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.23-3.22 4.31 4.31 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.31 4.31 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.22v3.29c0 .32.21.69.82.58A12 12 0 0 0 12 .5Z"/>
+          </svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero container" id="hero">
+      <div class="hero-content">
+        <div class="status-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Available for Entry-Level DevOps Roles &bull; Bangalore, IN</span>
+        </div>
+
+        <h1 class="hero-title">
+          SADIK <span class="gradient-text">VALI G</span>
+        </h1>
+        <p class="hero-role">
+          Entry-Level DevOps Engineer &mdash; CI/CD, DevSecOps &amp; Cloud Automation
+        </p>
+
+        <div class="terminal-line" aria-live="polite">
+          <span class="prompt">$</span>
+          <span id="typed-cmd" class="typed-cmd"></span>
+          <span class="cursor" aria-hidden="true">_</span>
+        </div>
+
+        <p class="hero-summary">
+          Computer Science Engineering fresher passionate about automating software delivery and hardening cloud infrastructure.
+          Hands-on with <strong>Jenkins</strong>, <strong>Maven</strong>, <strong>Docker</strong>, <strong>Kubernetes</strong>, <strong>AWS EC2</strong>,
+          and automated security gates using <strong>SonarQube</strong>, <strong>OWASP Dependency-Check</strong>, and <strong>Trivy</strong>.
+        </p>
+
+        <div class="hero-cta">
+          <a href="tel:+917406610656" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Call Me
+          </a>
+          <a href="https://wa.me/917406610656?text=Hi%20Sadik%2C%20I%20saw%20your%20DevOps%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2a9.94 9.94 0 0 0-8.49 15.13L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm0 18.18a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.97.78.79-2.89-.2-.3a8.25 8.25 0 1 1 6.88 3.74Zm4.52-6.18c-.25-.12-1.47-.73-1.7-.81s-.39-.12-.56.12-.64.81-.79.98-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.45 7.45 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5s.25-.29.37-.43a1.7 1.7 0 0 0 .25-.41.45.45 0 0 0-.02-.43c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.47a.91.91 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.82 4.82 0 0 0 1 2.55 11 11 0 0 0 4.22 3.73 14.3 14.3 0 0 0 1.4.52 3.38 3.38 0 0 0 1.55.1 2.54 2.54 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.11-.22-.17-.47-.29Z"/>
+            </svg>
+            WhatsApp
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=DevOps%20Opportunity%20%E2%80%94%20Sadik%20Vali%20G" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            Email Me
+          </a>
+          <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.23-3.22 4.31 4.31 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.31 4.31 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.22v3.29c0 .32.21.69.82.58A12 12 0 0 0 12 .5Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a href="#pipelines" class="btn btn-outline">
+            Launch 3D Pipeline &darr;
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-val">3+</span>
+            <span class="stat-lbl">DevSecOps &amp; CI/CD Projects</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">12+</span>
+            <span class="stat-lbl">DevOps &amp; Security Tools</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">100%</span>
+            <span class="stat-lbl">Automated Security Gates</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Orbiting CI/CD Core -->
+      <div class="hero-visual" aria-label="3D orbiting DevOps tools around a CI/CD core">
+        <div class="orbit-scene" id="orbit-scene">
+          <div class="orbit-glow" aria-hidden="true"></div>
+
+          <!-- Glowing orbital SVG rings -->
+          <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring--tilt" aria-hidden="true"></div>
+
+          <!-- 3D Rotating Cube Core -->
+          <div class="core-cube-wrap" aria-hidden="true">
+            <div class="core-cube">
+              <div class="cube-face cube-front">CI/CD</div>
+              <div class="cube-face cube-back">SEC</div>
+              <div class="cube-face cube-right">OPS</div>
+              <div class="cube-face cube-left">AWS</div>
+              <div class="cube-face cube-top">K8S</div>
+              <div class="cube-face cube-bottom">GIT</div>
+            </div>
+          </div>
+
+          <!-- Orbiting tool badges injected by script.js -->
+          <div class="orbit-nodes" id="orbit-nodes"></div>
+        </div>
+        <p class="visual-caption mono">Interactive 3D Orbit &bull; Move cursor to tilt &bull; Hover a tool</p>
+      </div>
+    </section>
+
+    <!-- Dual Infinite Scrolling Tool Marquees -->
+    <section class="marquee-section" aria-label="Scrolling DevOps and Security Tools">
+      <div class="marquee-label container mono">
+        <span class="dot-cyan"></span>
+        TOOLCHAIN ECOSYSTEM &mdash; CONTINUOUSLY SCROLLING AROUND THE PIPELINE
+      </div>
+      <div class="marquee" data-direction="left">
+        <div class="marquee-track" id="marquee-track-1"></div>
+      </div>
+      <div class="marquee" data-direction="right">
+        <div class="marquee-track" id="marquee-track-2"></div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D CI/CD Pipeline Simulator -->
+    <section class="section container" id="pipelines">
+      <div class="section-header reveal">
+        <span class="eyebrow mono">// LIVE SIMULATION</span>
+        <h2>Interactive <span class="gradient-text">CI/CD &amp; DevSecOps</span> Pipeline</h2>
+        <p class="section-subtitle">
+          Switch between my real GitHub pipeline architectures and run a live animated build across every automated security gate and deployment stage.
+        </p>
+      </div>
+
+      <div class="pipeline-controls reveal">
+        <div class="pipeline-tabs" role="tablist" aria-label="Select pipeline">
+          <button class="pipeline-tab is-active" role="tab" aria-selected="true" data-pipeline="foodie">
+            Foodie DevSecOps Pipeline
+          </button>
+          <button class="pipeline-tab" role="tab" aria-selected="false" data-pipeline="java">
+            Java App CI/CD Pipeline
+          </button>
+        </div>
+
+        <div class="pipeline-actions">
+          <button class="btn btn-primary btn-sm" id="run-pipeline-btn">
+            &#9654; Run Pipeline
+          </button>
+          <a id="pipeline-repo-link" href="https://github.com/G-Sadik/foodie-project" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+            View Repo &nearr;
+          </a>
+        </div>
+      </div>
+
+      <div class="pipeline-shell reveal">
+        <div class="pipeline-progress-bar">
+          <div class="pipeline-progress-fill" id="pipeline-progress-fill"></div>
+        </div>
+
+        <!-- 3D Perspective Pipeline Track -->
+        <div class="pipeline-stage-wrap">
+          <div class="pipeline-rail" aria-hidden="true">
+            <div class="pipeline-packet" id="pipeline-packet"></div>
+          </div>
+          <div class="pipeline-stages" id="pipeline-stages"></div>
+        </div>
+
+        <!-- Stage Inspector + Live Terminal Console -->
+        <div class="pipeline-bottom">
+          <div class="stage-inspector" id="stage-inspector">
+            <div class="inspector-badge mono">STAGE INSPECTOR</div>
+            <h3 id="inspector-title">Click a stage or run the pipeline</h3>
+            <p id="inspector-desc">Explore how code moves from Git commit through SAST, SCA, container scanning, artifact registry, and AWS EC2 deployment.</p>
+            <div class="inspector-meta mono" id="inspector-meta"></div>
+          </div>
+
+          <div class="pipeline-terminal">
+            <div class="terminal-header">
+              <span class="t-dot t-red"></span>
+              <span class="t-dot t-yellow"></span>
+              <span class="t-dot t-green"></span>
+              <span class="terminal-title mono" id="terminal-title">jenkins@aws-ec2:~/foodie-project</span>
+              <span class="terminal-status mono" id="terminal-status">IDLE</span>
+            </div>
+            <div class="terminal-body mono" id="terminal-body" aria-live="polite">
+              <div class="log-line log-dim">[ready] Select a pipeline and click "Run Pipeline" to simulate build &amp; security gates...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section container" id="projects">
+      <div class="section-header reveal">
+        <span class="eyebrow mono">// FEATURED WORK</span>
+        <h2>Engineering <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle">
+          Production-minded DevSecOps pipelines, containerized deployments, and centralized SIEM monitoring built on AWS EC2 and Linux.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card tilt-card reveal">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="project-top">
+            <span class="project-badge mono">DEVSECOPS &bull; CI/CD</span>
+            <span class="project-num mono">01</span>
+          </div>
+          <h3>End-to-End DevSecOps CI/CD Pipeline</h3>
+          <p class="project-desc">
+            Automated Jenkins CI/CD pipeline for the Foodie web application covering checkout, dependency installation, SAST/SCA/container security scanning, Docker image build, and deployment.
+          </p>
+          <ul class="project-highlights">
+            <li>Integrated <strong>SonarQube (SAST)</strong>, <strong>OWASP Dependency-Check (SCA)</strong>, and <strong>Trivy</strong> as automated security gates before pushing to Docker Hub.</li>
+            <li>Optimized Docker images with <code>.dockerignore</code> and layer caching to reduce size and speed up builds.</li>
+            <li>Automated versioned image tagging (build number) &amp; deployment to <strong>AWS EC2</strong> via Docker Compose.</li>
+          </ul>
+          <div class="tech-chips">
+            <span>Jenkins</span><span>Docker</span><span>SonarQube</span><span>OWASP</span><span>Trivy</span><span>AWS EC2</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/G-Sadik/foodie-project" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              GitHub Repo &nearr;
+            </a>
+            <button class="btn btn-outline btn-sm" data-simulate="foodie">
+              Simulate Pipeline &uarr;
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card tilt-card reveal">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="project-top">
+            <span class="project-badge mono">CI/CD &bull; JAVA</span>
+            <span class="project-num mono">02</span>
+          </div>
+          <h3>CI/CD Pipeline for Web App Deployment</h3>
+          <p class="project-desc">
+            Automated Jenkins CI/CD pipeline to compile, statically analyze, version, store artifacts, and deploy a Java web application onto AWS EC2.
+          </p>
+          <ul class="project-highlights">
+            <li>Automated builds using <strong>Maven</strong> with static code quality gates powered by <strong>SonarQube</strong>.</li>
+            <li>Published versioned release artifacts directly to <strong>Sonatype Nexus</strong> repository.</li>
+            <li>Deployed packaged WAR artifacts to an <strong>Apache Tomcat</strong> server hosted on <strong>AWS EC2</strong>.</li>
+          </ul>
+          <div class="tech-chips">
+            <span>Jenkins</span><span>Maven</span><span>SonarQube</span><span>Nexus</span><span>Tomcat</span><span>AWS EC2</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/G-Sadik/java-app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              GitHub Repo &nearr;
+            </a>
+            <button class="btn btn-outline btn-sm" data-simulate="java">
+              Simulate Pipeline &uarr;
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card tilt-card reveal">
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="project-top">
+            <span class="project-badge mono">SIEM &bull; SECURITY</span>
+            <span class="project-num mono">03</span>
+          </div>
+          <h3>Mini SOC &amp; Centralized Log Analysis Dashboard</h3>
+          <p class="project-desc">
+            Deployed and configured a centralized Wazuh SIEM environment on Linux to monitor authentication events, aggregate logs, and triage security anomalies.
+          </p>
+          <ul class="project-highlights">
+            <li>Configured <strong>Wazuh SIEM</strong> on Linux to centralize security logs across multiple systems.</li>
+            <li>Built monitoring dashboards to track security events and surface suspicious activity faster.</li>
+            <li>Investigated simulated security anomalies via Linux authentication and system log analysis.</li>
+          </ul>
+          <div class="tech-chips">
+            <span>Wazuh SIEM</span><span>Linux</span><span>Log Analysis</span><span>SOC Monitoring</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              Explore GitHub &nearr;
+            </a>
+            <a href="#contact" class="btn btn-outline btn-sm">
+              Discuss Architecture &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section container" id="skills">
+      <div class="section-header reveal">
+        <span class="eyebrow mono">// TECHNICAL STACK</span>
+        <h2>Skills &amp; <span class="gradient-text">Tooling Matrix</span></h2>
+        <p class="section-subtitle">
+          Core capabilities across cloud infrastructure, automated CI/CD, containerization, DevSecOps security scanning, and scripting.
+        </p>
+      </div>
+
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- Experience & Training Timeline -->
+    <section class="section container" id="experience">
+      <div class="section-header reveal">
+        <span class="eyebrow mono">// JOURNEY</span>
+        <h2>Experience &amp; <span class="gradient-text">Training</span></h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card tilt-card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="timeline-meta mono">
+              <span class="badge-live">ONGOING</span>
+              <span>QSpiders</span>
+            </div>
+            <h3>DevOps Training</h3>
+            <ul>
+              <li>Hands-on training in DevOps tools and practices, including Linux, Git, Jenkins, Maven, Docker, and AWS EC2.</li>
+              <li>Practicing building and deploying CI/CD pipelines with integrated security scanning tools like SonarQube, OWASP Dependency-Check, and Trivy.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card tilt-card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="timeline-meta mono">
+              <span>JUN 2024 &ndash; JUL 2024</span>
+              <span>Anshinfo Tech &bull; Mohali, India</span>
+            </div>
+            <h3>Cybersecurity &amp; Ethical Hacking Intern</h3>
+            <ul>
+              <li>Executed vulnerability assessments and penetration testing exercises on controlled test environments using standard security tools.</li>
+              <li>Analyzed Linux system logs and security events to identify potential threats and document remediation steps.</li>
+              <li>Applied networking and cryptography fundamentals to evaluate secure network configurations.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education, Certifications & Languages Bento Grid -->
+    <section class="section container" id="education">
+      <div class="section-header reveal">
+        <span class="eyebrow mono">// BACKGROUND</span>
+        <h2>Education, Certifications &amp; <span class="gradient-text">Languages</span></h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card tilt-card reveal">
+          <div class="card-glare" aria-hidden="true"></div>
+          <span class="eyebrow mono">EDUCATION</span>
+          <div class="edu-item">
+            <div class="edu-head">
+              <h3>B.Tech in Computer Science &amp; Engineering</h3>
+              <span class="mono edu-year">2022 &ndash; 2026</span>
+            </div>
+            <p>CT University, Ludhiana &bull; <strong>67%</strong></p>
+          </div>
+          <div class="edu-item">
+            <div class="edu-head">
+              <h3>Sri Chaitanya Junior College</h3>
+              <span class="mono edu-year">2020 &ndash; 2022</span>
+            </div>
+            <p>Vijayawada &bull; <strong>90%</strong></p>
+          </div>
+        </div>
+
+        <div class="bento-card tilt-card reveal">
+          <div class="card-glare" aria-hidden="true"></div>
+          <span class="eyebrow mono">CERTIFICATIONS</span>
+          <ul class="cert-list">
+            <li><span class="check" aria-hidden="true">&#10003;</span> Cybersecurity &amp; Ethical Hacking</li>
+            <li><span class="check" aria-hidden="true">&#10003;</span> Blockchain Fundamentals</li>
+            <li><span class="check" aria-hidden="true">&#10003;</span> Introduction to Python</li>
+          </ul>
+        </div>
+
+        <div class="bento-card tilt-card reveal">
+          <div class="card-glare" aria-hidden="true"></div>
+          <span class="eyebrow mono">LANGUAGES</span>
+          <div class="lang-pills">
+            <span>English</span>
+            <span>Hindi</span>
+            <span>Telugu</span>
+            <span>Kannada</span>
+          </div>
+          <p class="bento-note mono">Based in Bangalore, India &bull; Open to relocation &amp; remote roles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Direct Action Hub -->
+    <section class="section container" id="contact">
+      <div class="section-header reveal">
+        <span class="eyebrow mono">// LET&rsquo;S CONNECT</span>
+        <h2>Hire or <span class="gradient-text">Reach Out Directly</span></h2>
+        <p class="section-subtitle">
+          Looking for an entry-level DevOps / DevSecOps role where I can build secure, automated CI/CD pipelines. Reach me directly by phone, email, or GitHub.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-cards reveal">
+          <div class="contact-card tilt-card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="cc-icon cc-icon--emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="cc-body">
+              <span class="mono cc-label">DIRECT CALL</span>
+              <a href="tel:+917406610656" class="cc-value">+91 7406610656</a>
+            </div>
+            <div class="cc-actions">
+              <a href="tel:+917406610656" class="btn btn-primary btn-sm">Call Now</a>
+              <button class="btn btn-outline btn-sm copy-btn" data-copy="+917406610656" data-label="Phone number">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-card tilt-card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="cc-icon cc-icon--whatsapp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12.04 2a9.94 9.94 0 0 0-8.49 15.13L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm0 18.18a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.97.78.79-2.89-.2-.3a8.25 8.25 0 1 1 6.88 3.74Zm4.52-6.18c-.25-.12-1.47-.73-1.7-.81s-.39-.12-.56.12-.64.81-.79.98-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.45 7.45 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5s.25-.29.37-.43a1.7 1.7 0 0 0 .25-.41.45.45 0 0 0-.02-.43c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.47a.91.91 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.82 4.82 0 0 0 1 2.55 11 11 0 0 0 4.22 3.73 14.3 14.3 0 0 0 1.4.52 3.38 3.38 0 0 0 1.55.1 2.54 2.54 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.11-.22-.17-.47-.29Z"/>
+              </svg>
+            </div>
+            <div class="cc-body">
+              <span class="mono cc-label">WHATSAPP CHAT</span>
+              <a href="https://wa.me/917406610656?text=Hi%20Sadik%2C%20I%20saw%20your%20DevOps%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="cc-value">+91 7406610656</a>
+            </div>
+            <div class="cc-actions">
+              <a href="https://wa.me/917406610656?text=Hi%20Sadik%2C%20I%20saw%20your%20DevOps%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Chat Now &nearr;</a>
+            </div>
+          </div>
+
+          <div class="contact-card tilt-card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="cc-icon cc-icon--cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <div class="cc-body">
+              <span class="mono cc-label">DIRECT EMAIL (GMAIL)</span>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=DevOps%20Opportunity%20%E2%80%94%20Sadik%20Vali%20G" target="_blank" rel="noopener noreferrer" class="cc-value cc-email">gosaripallisadikvalli@gmail.com</a>
+            </div>
+            <div class="cc-actions">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=DevOps%20Opportunity%20%E2%80%94%20Sadik%20Vali%20G" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Gmail &nearr;</a>
+              <button class="btn btn-outline btn-sm copy-btn" data-copy="gosaripallisadikvalli@gmail.com" data-label="Email address">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-card tilt-card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="cc-icon cc-icon--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.23-3.22 4.31 4.31 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.31 4.31 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.22v3.29c0 .32.21.69.82.58A12 12 0 0 0 12 .5Z"/>
+              </svg>
+            </div>
+            <div class="cc-body">
+              <span class="mono cc-label">GITHUB PROFILE</span>
+              <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="cc-value">github.com/G-Sadik</a>
+            </div>
+            <div class="cc-actions">
+              <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open GitHub &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Direct Email Composer -->
+        <form class="composer-card reveal" id="mail-form">
+          <div class="composer-head">
+            <span class="mono eyebrow">// QUICK DISPATCH</span>
+            <h3>Send Me a Direct Email</h3>
+            <p>Opens <strong>Gmail in a new browser tab</strong> pre-filled and addressed straight to <code>gosaripallisadikvalli@gmail.com</code> (no desktop app popup).</p>
+          </div>
+
+          <div class="field">
+            <label for="sender-name">Your Name</label>
+            <input type="text" id="sender-name" name="name" placeholder="e.g. Hiring Manager / Recruiter" required />
+          </div>
+
+          <div class="field">
+            <label for="mail-subject">Subject</label>
+            <input type="text" id="mail-subject" name="subject" value="DevOps Engineer Opportunity" required />
+          </div>
+
+          <div class="field">
+            <label for="mail-message">Message</label>
+            <textarea id="mail-message" name="message" rows="4" placeholder="Hi Sadik, I reviewed your CI/CD & DevSecOps portfolio and would love to connect..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Open in Gmail &amp; Send &nearr;
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Quick-Contact Dock -->
+  <div class="quick-dock" aria-label="Quick contact actions">
+    <a href="tel:+917406610656" class="dock-btn dock-btn--call" title="Call +91 7406610656" aria-label="Quick Call">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+    </a>
+    <a href="https://wa.me/917406610656?text=Hi%20Sadik%2C%20I%20saw%20your%20DevOps%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn--wa" title="WhatsApp: +91 7406610656" aria-label="Quick WhatsApp">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2a9.94 9.94 0 0 0-8.49 15.13L2 22l5-1.31A9.94 9.94 0 1 0 12.04 2Zm0 18.18a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.97.78.79-2.89-.2-.3a8.25 8.25 0 1 1 6.88 3.74Zm4.52-6.18c-.25-.12-1.47-.73-1.7-.81s-.39-.12-.56.12-.64.81-.79.98-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.45 7.45 0 0 1-1.38-1.71c-.14-.25 0-.38.11-.5s.25-.29.37-.43a1.7 1.7 0 0 0 .25-.41.45.45 0 0 0-.02-.43c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.47a.91.91 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.82 4.82 0 0 0 1 2.55 11 11 0 0 0 4.22 3.73 14.3 14.3 0 0 0 1.4.52 3.38 3.38 0 0 0 1.55.1 2.54 2.54 0 0 0 1.66-1.17 2 2 0 0 0 .14-1.17c-.06-.11-.22-.17-.47-.29Z"/>
+      </svg>
+    </a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=DevOps%20Opportunity%20%E2%80%94%20Sadik%20Vali%20G" target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn--mail" title="Email Sadik in Gmail" aria-label="Quick Email in Gmail">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+    </a>
+    <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="dock-btn dock-btn--gh" title="GitHub: G-Sadik" aria-label="Quick GitHub">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.23-3.22 4.31 4.31 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23a4.31 4.31 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.22v3.29c0 .32.21.69.82.58A12 12 0 0 0 12 .5Z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">SADIK<span class="accent">.DEVOPS</span></p>
+        <p class="footer-sub mono">Bangalore, India &bull; <span id="ist-clock">--:--:-- IST</span></p>
+      </div>
+      <div class="footer-links mono">
+        <a href="tel:+917406610656">+91 7406610656</a>
+        <a href="https://wa.me/917406610656?text=Hi%20Sadik%2C%20I%20saw%20your%20DevOps%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=DevOps%20Opportunity%20%E2%80%94%20Sadik%20Vali%20G" target="_blank" rel="noopener noreferrer">Gmail</a>
+        <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#hero">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
