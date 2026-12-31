@@ -9,7 +9,7 @@ Interactive, 3D-animated portfolio website for **Sadik Vali G** (Entry-Level Dev
 - **Dual Infinite Scrolling Tool Marquees**: Smoothly scrolling strips of DevOps & DevSecOps tool badges with pause-on-hover.
 - **Interactive CI/CD & DevSecOps Pipeline Simulator**: Switch between the *Foodie DevSecOps Pipeline* and *Java App CI/CD Pipeline*, click **Run Pipeline**, and watch animated packets pass through security gates with a live simulated terminal console.
 - **3D Tilt Project Cards**: Mouse-tracked perspective cards with direct GitHub links.
-- **Direct Contact Actions**: One-click **Call (`tel:`)**, **Email (`mailto:`)**, **GitHub**, copy-to-clipboard buttons, and a pre-filled email composer (no backend required).
+- **Direct Contact Actions**: One-click **Gmail Web** (with pre-filled interview invite template), **GitHub**, copy-to-clipboard email button, and an editable interview invite composer (no backend required).
 - **Zero-Build & Deploy-Ready**: Pure HTML5, CSS3, and ES6 JavaScript — deploy directly to Netlify, Vercel, or GitHub Pages.
 
 ## Run Locally
@@ -49,6 +49,5 @@ Then visit `http://localhost:8000`.
 ## Contact
 
 - **Email:** gosaripallisadikvalli@gmail.com
-- **Phone:** +91 7406610656
 - **GitHub:** https://github.com/G-Sadik
 - **Location:** Bangalore, India

@@ -792,10 +792,11 @@
       const name = document.getElementById('sender-name').value.trim();
       const subject = document.getElementById('mail-subject').value.trim();
       const message = document.getElementById('mail-message').value.trim();
-      const body = `${message}\n\n— ${name}`;
+      const signoff = name ? `\n\nBest regards,\n${name}` : `\n\nBest regards,\n[Your Name]\n[Company Name]`;
+      const body = `${message}${signoff}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-      showToast('Opening Gmail compose in a new tab...');
+      showToast('Opening pre-filled interview invite in Gmail...');
     });
   }
 
