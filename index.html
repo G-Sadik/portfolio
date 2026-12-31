@@ -201,11 +201,11 @@
 
       <div class="pipeline-controls reveal">
         <div class="pipeline-tabs" role="tablist" aria-label="Select pipeline">
-          <button class="pipeline-tab is-active" role="tab" aria-selected="true" data-pipeline="foodie">
-            Foodie DevSecOps Pipeline
+          <button class="pipeline-tab is-active" role="tab" aria-selected="true" data-pipeline="nodejs">
+            Node.js DevSecOps Pipeline
           </button>
           <button class="pipeline-tab" role="tab" aria-selected="false" data-pipeline="java">
-            Java App CI/CD Pipeline
+            Java App DevSecOps Pipeline
           </button>
         </div>
 
@@ -213,7 +213,7 @@
           <button class="btn btn-primary btn-sm" id="run-pipeline-btn">
             &#9654; Run Pipeline
           </button>
-          <a id="pipeline-repo-link" href="https://github.com/G-Sadik/foodie-project" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+          <a id="pipeline-repo-link" href="https://github.com/G-Sadik/nodejs-project" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
             View Repo &nearr;
           </a>
         </div>
@@ -246,7 +246,7 @@
               <span class="t-dot t-red"></span>
               <span class="t-dot t-yellow"></span>
               <span class="t-dot t-green"></span>
-              <span class="terminal-title mono" id="terminal-title">jenkins@aws-ec2:~/foodie-project</span>
+              <span class="terminal-title mono" id="terminal-title">jenkins@aws-ec2:~/nodejs-project</span>
               <span class="terminal-status mono" id="terminal-status">IDLE</span>
             </div>
             <div class="terminal-body mono" id="terminal-body" aria-live="polite">
@@ -275,23 +275,23 @@
             <span class="project-badge mono">DEVSECOPS &bull; CI/CD</span>
             <span class="project-num mono">01</span>
           </div>
-          <h3>End-to-End DevSecOps CI/CD Pipeline</h3>
+          <h3>End-to-End DevSecOps CI/CD Pipeline (Node.js)</h3>
           <p class="project-desc">
-            Automated Jenkins CI/CD pipeline for the Foodie web application covering checkout, dependency installation, SAST/SCA/container security scanning, Docker image build, and deployment.
+            10-stage automated Jenkins DevSecOps pipeline for the Node.js web application covering workspace cleanup, checkout, SAST, dependency installation, SCA, Trivy scans, Docker Hub push, and container deployment.
           </p>
           <ul class="project-highlights">
-            <li>Integrated <strong>SonarQube (SAST)</strong>, <strong>OWASP Dependency-Check (SCA)</strong>, and <strong>Trivy</strong> as automated security gates before pushing to Docker Hub.</li>
-            <li>Optimized Docker images with <code>.dockerignore</code> and layer caching to reduce size and speed up builds.</li>
-            <li>Automated versioned image tagging (build number) &amp; deployment to <strong>AWS EC2</strong> via Docker Compose.</li>
+            <li>Integrated <strong>SonarQube (SAST)</strong>, <strong>OWASP Dependency-Check (SCA)</strong>, and <strong>Trivy</strong> (filesystem &amp; image scans) as automated security gates.</li>
+            <li>Containerized with <code>.dockerignore</code> and build-number image tagging (<code>sadik18/foodie:$BUILD_NUMBER</code>).</li>
+            <li>Automated Docker Hub push and live container deployment on <strong>AWS EC2</strong> (port <code>3000</code>).</li>
           </ul>
           <div class="tech-chips">
-            <span>Jenkins</span><span>Docker</span><span>SonarQube</span><span>OWASP</span><span>Trivy</span><span>AWS EC2</span>
+            <span>Jenkins</span><span>Node.js</span><span>Docker</span><span>SonarQube</span><span>OWASP</span><span>Trivy</span><span>AWS EC2</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/G-Sadik/foodie-project" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <a href="https://github.com/G-Sadik/nodejs-project" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
               GitHub Repo &nearr;
             </a>
-            <button class="btn btn-outline btn-sm" data-simulate="foodie">
+            <button class="btn btn-outline btn-sm" data-simulate="nodejs">
               Simulate Pipeline &uarr;
             </button>
           </div>
@@ -301,20 +301,20 @@
         <article class="project-card tilt-card reveal">
           <div class="card-glare" aria-hidden="true"></div>
           <div class="project-top">
-            <span class="project-badge mono">CI/CD &bull; JAVA</span>
+            <span class="project-badge mono">DEVSECOPS &bull; JAVA</span>
             <span class="project-num mono">02</span>
           </div>
-          <h3>CI/CD Pipeline for Web App Deployment</h3>
+          <h3>CI/CD Pipeline for Java Web App Deployment</h3>
           <p class="project-desc">
-            Automated Jenkins CI/CD pipeline to compile, statically analyze, version, store artifacts, and deploy a Java web application onto AWS EC2.
+            9-stage automated Jenkins pipeline to build, analyze, scan, publish artifacts, containerize, and deploy a Java/Tomcat web app onto AWS EC2.
           </p>
           <ul class="project-highlights">
-            <li>Automated builds using <strong>Maven</strong> with static code quality gates powered by <strong>SonarQube</strong>.</li>
-            <li>Published versioned release artifacts directly to <strong>Sonatype Nexus</strong> repository.</li>
-            <li>Deployed packaged WAR artifacts to an <strong>Apache Tomcat</strong> server hosted on <strong>AWS EC2</strong>.</li>
+            <li>Automated <strong>Maven</strong> WAR build, <strong>SonarQube (SAST)</strong> quality analysis, and <strong>Trivy</strong> filesystem vulnerability scan.</li>
+            <li>Published versioned <code>myapp.war</code> (<code>1.0.0</code>) artifact to <strong>Sonatype Nexus 3</strong> repository.</li>
+            <li>Built Docker image (<code>sadik18/java:v1</code>), scanned with <strong>Trivy</strong>, pushed to <strong>Docker Hub</strong>, and deployed container on port <code>5000:8080</code>.</li>
           </ul>
           <div class="tech-chips">
-            <span>Jenkins</span><span>Maven</span><span>SonarQube</span><span>Nexus</span><span>Tomcat</span><span>AWS EC2</span>
+            <span>Jenkins</span><span>Maven</span><span>SonarQube</span><span>Trivy</span><span>Nexus</span><span>Docker</span><span>Tomcat</span>
           </div>
           <div class="project-links">
             <a href="https://github.com/G-Sadik/java-app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">

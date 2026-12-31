@@ -298,10 +298,10 @@
   const typedEl = document.getElementById('typed-cmd');
   if (typedEl) {
     const commands = [
-      'jenkins build foodie-devsecops-pipeline',
-      'trivy image --severity HIGH,CRITICAL sadik/foodie:42',
-      'sonar-scanner -Dsonar.projectKey=java-app',
-      'docker compose up -d --build',
+      'jenkins build nodejs-project-pipeline',
+      'trivy image sadik18/java:v1',
+      'sonar-scanner -Dsonar.projectKey=java-project',
+      'docker run -d --name j1 -p 5000:8080 sadik18/java:v1',
       'kubectl get pods -n production'
     ];
     let cIdx = 0;
@@ -338,57 +338,89 @@
      6. Interactive CI/CD & DevSecOps Pipeline Simulator
      ------------------------------------------------------------------------ */
   const PIPELINES = {
-    foodie: {
-      repo: 'https://github.com/G-Sadik/foodie-project',
-      terminalTitle: 'jenkins@aws-ec2:~/foodie-project',
+    nodejs: {
+      repo: 'https://github.com/G-Sadik/nodejs-project',
+      terminalTitle: 'jenkins@aws-ec2:~/nodejs-project',
       stages: [
         {
+          tool: 'jenkins',
+          title: 'cleanWS',
+          label: 'Jenkins',
+          desc: 'Cleans the Jenkins workspace before starting a fresh automated build.',
+          meta: 'Step: cleanWs()',
+          logs: ['[jenkins] Cleaning workspace before build...']
+        },
+        {
           tool: 'git',
-          title: 'Git Checkout',
+          title: 'Code',
           label: 'GitHub',
-          desc: 'Pulls the latest commit from GitHub repository into the Jenkins workspace.',
-          meta: 'Branch: main • Trigger: Webhook',
-          logs: ['[git] Cloning https://github.com/G-Sadik/foodie-project.git', '[git] Checked out commit a8f29c1 (main)']
+          desc: 'Pulls the latest Node.js source code from G-Sadik/nodejs-project.',
+          meta: 'Repo: G-Sadik/nodejs-project',
+          logs: ['[git] Cloning https://github.com/G-Sadik/nodejs-project.git', '[git] Workspace synced to latest commit']
         },
         {
           tool: 'sonarqube',
-          title: 'SAST Scan',
+          title: 'QAT',
           label: 'SonarQube',
-          desc: 'Runs static application security testing (SAST) and enforces quality gate rules.',
-          meta: 'Gate: Quality Gate PASSED • Bugs: 0',
-          logs: ['[sonar] Running SonarQube static code analysis...', '[sonar] Quality Gate status: PASSED (0 critical vulnerabilities)']
+          desc: 'Runs static application security testing (SAST) with SonarQube Scanner.',
+          meta: 'Tool: sonar-scanner (SAST)',
+          logs: ['[sonar] Running SonarQube analysis...', '[sonar] Quality Gate status: PASSED']
+        },
+        {
+          tool: 'bash',
+          title: 'Install Deps',
+          label: 'npm install',
+          desc: 'Installs Node.js application dependencies inside the build environment.',
+          meta: 'Runtime: Node.js & JDK 21',
+          logs: ['[npm] Executing: npm install', '[npm] Dependencies installed successfully']
         },
         {
           tool: 'owasp',
-          title: 'SCA Scan',
+          title: 'dp-check',
           label: 'OWASP Check',
-          desc: 'Inspects project dependencies against known CVE databases before packaging.',
-          meta: 'Scanner: OWASP Dependency-Check',
-          logs: ['[owasp] Scanning dependencies against NVD CVE feed...', '[owasp] Dependency-Check complete: 0 HIGH/CRITICAL blockers']
-        },
-        {
-          tool: 'docker',
-          title: 'Docker Build',
-          label: 'Dockerfile',
-          desc: 'Builds optimized container image using .dockerignore and multi-layer caching.',
-          meta: 'Tag: sadik/foodie:$BUILD_NUMBER',
-          logs: ['[docker] Building image with .dockerignore & layer cache...', '[docker] Successfully tagged gsadik/foodie:42']
+          desc: 'Scans project dependencies for known CVEs using OWASP Dependency-Check.',
+          meta: 'Report: dependency-check-report.xml',
+          logs: ['[owasp] Scanning dependencies against NVD feed...', '[owasp] Published dependency-check-report.xml']
         },
         {
           tool: 'trivy',
-          title: 'Image Scan',
-          label: 'Trivy',
-          desc: 'Performs container vulnerability scanning prior to pushing to Docker Hub.',
-          meta: 'Gate: Zero critical CVEs',
-          logs: ['[trivy] Scanning image gsadik/foodie:42...', '[trivy] Result: CLEAN (0 CRITICAL vulnerabilities detected)']
+          title: 'trivy-fs',
+          label: 'Trivy FS',
+          desc: 'Performs a filesystem vulnerability scan across repository files and packages.',
+          meta: 'Command: trivy fs . > trivyfs.txt',
+          logs: ['[trivy-fs] Scanning filesystem...', '[trivy-fs] Report saved to trivyfs.txt']
+        },
+        {
+          tool: 'docker',
+          title: 'image-build',
+          label: 'Docker Build',
+          desc: 'Builds a versioned Docker image tagged with the Jenkins build number.',
+          meta: 'Image: sadik18/foodie:$BUILD_NUMBER',
+          logs: ['[docker] Building sadik18/foodie:42...', '[docker] Successfully built & tagged image']
+        },
+        {
+          tool: 'trivy',
+          title: 'image-scan',
+          label: 'Trivy Image',
+          desc: 'Scans the built container image for OS and package vulnerabilities.',
+          meta: 'Command: trivy image sadik18/foodie:$BUILD_NUMBER',
+          logs: ['[trivy] Scanning image sadik18/foodie:42...', '[trivy] Image scan completed']
+        },
+        {
+          tool: 'docker',
+          title: 'image-push',
+          label: 'Docker Hub',
+          desc: 'Authenticates via Jenkins credentials and pushes the versioned image to Docker Hub.',
+          meta: 'Registry: Docker Hub (dockerhub)',
+          logs: ['[dockerhub] Pushing sadik18/foodie:42...', '[dockerhub] Image pushed successfully']
         },
         {
           tool: 'aws',
-          title: 'EC2 Deploy',
-          label: 'AWS Compose',
-          desc: 'Pushes versioned image to Docker Hub and deploys onto AWS EC2 via Docker Compose.',
-          meta: 'Target: AWS EC2 • docker compose up -d',
-          logs: ['[push] Pushed gsadik/foodie:42 to Docker Hub', '[aws-ec2] docker compose up -d -> container healthy on :80']
+          title: 'deploy-container',
+          label: 'AWS EC2',
+          desc: 'Replaces any running container and launches the new version on port 3000.',
+          meta: 'Port: 3000:3000 • Container: foodie-c2',
+          logs: ['[deploy] docker rm foodie-c2 -f || true', '[deploy] docker run -d --name foodie-c2 -p 3000:3000 sadik18/foodie:42']
         }
       ]
     },
@@ -398,49 +430,81 @@
       stages: [
         {
           tool: 'git',
-          title: 'Git Checkout',
+          title: 'code',
           label: 'GitHub',
-          desc: 'Fetches source code for the Java web application from GitHub.',
+          desc: 'Fetches source code for the Java web application from G-Sadik/java-app.',
           meta: 'Repo: G-Sadik/java-app',
-          logs: ['[git] Pulling https://github.com/G-Sadik/java-app.git', '[git] Workspace synced to latest main commit']
+          logs: ['[git] Pulling https://github.com/G-Sadik/java-app', '[git] Workspace synced to latest commit']
         },
         {
           tool: 'maven',
-          title: 'Maven Build',
-          label: 'mvn package',
-          desc: 'Compiles Java sources, runs tests, and packages versioned WAR artifact.',
-          meta: 'Goal: clean package',
-          logs: ['[maven] Executing: mvn clean package', '[maven] BUILD SUCCESS — target/java-app-1.0.war generated']
+          title: 'build',
+          label: 'mvn clean package',
+          desc: 'Compiles Java sources and packages the deployable WAR artifact.',
+          meta: 'Output: target/myapp.war',
+          logs: ['[maven] Executing: mvn clean package', '[maven] BUILD SUCCESS — target/myapp.war generated']
         },
         {
           tool: 'sonarqube',
-          title: 'Code Analysis',
+          title: 'QAT',
           label: 'SonarQube',
-          desc: 'Analyzes code smells, security hotspots, and quality gate compliance.',
-          meta: 'SAST Quality Gate: PASSED',
-          logs: ['[sonar] Uploading Maven report to SonarQube...', '[sonar] Quality Gate: PASSED (Coverage & Security OK)']
+          desc: 'Performs static code quality and security hotspot analysis.',
+          meta: 'Key: java-project (SAST)',
+          logs: ['[sonar] Running sonar-scanner -Dsonar.projectKey=java-project', '[sonar] Quality Gate: PASSED']
+        },
+        {
+          tool: 'trivy',
+          title: 'trivy-fs',
+          label: 'Trivy FS',
+          desc: 'Scans repository filesystem for misconfigurations and known vulnerabilities.',
+          meta: 'Command: trivy fs . > trivyfs.txt',
+          logs: ['[trivy-fs] Scanning filesystem...', '[trivy-fs] Report saved to trivyfs.txt']
         },
         {
           tool: 'nexus',
-          title: 'Publish Artifact',
-          label: 'Sonatype Nexus',
-          desc: 'Publishes versioned release WAR artifacts into Sonatype Nexus repository.',
-          meta: 'Registry: Nexus Repository',
-          logs: ['[nexus] Uploading java-app-1.0.war to Nexus releases...', '[nexus] Artifact published & versioned successfully']
+          title: 'nexus',
+          label: 'Sonatype Nexus 3',
+          desc: 'Uploads versioned myapp.war (1.0.0) artifact to Nexus repository.',
+          meta: 'Group: com.example • Repo: java-project',
+          logs: ['[nexus] Uploading target/myapp.war (v1.0.0) to localhost:8081...', '[nexus] Artifact published to java-project']
+        },
+        {
+          tool: 'docker',
+          title: 'docker-img',
+          label: 'Docker Build',
+          desc: 'Packages the built WAR into a Tomcat container image using dockerfile.',
+          meta: 'Image: sadik18/java:v1',
+          logs: ['[docker] Executing: docker build -f dockerfile -t sadik18/java:v1 .', '[docker] Successfully tagged sadik18/java:v1']
+        },
+        {
+          tool: 'trivy',
+          title: 'image-scan',
+          label: 'Trivy Image',
+          desc: 'Scans the Tomcat container image before pushing to Docker Hub.',
+          meta: 'Command: trivy image sadik18/java:v1',
+          logs: ['[trivy] Scanning image sadik18/java:v1...', '[trivy] Image vulnerability scan completed']
+        },
+        {
+          tool: 'docker',
+          title: 'image-push',
+          label: 'Docker Hub',
+          desc: 'Pushes the scanned image to Docker Hub using Jenkins credentials.',
+          meta: 'Registry: Docker Hub (dockerhub)',
+          logs: ['[dockerhub] Pushing sadik18/java:v1...', '[dockerhub] Image pushed successfully']
         },
         {
           tool: 'tomcat',
-          title: 'Tomcat Deploy',
-          label: 'Apache Tomcat',
-          desc: 'Deploys the packaged WAR artifact onto Apache Tomcat server hosted on AWS EC2.',
-          meta: 'Host: AWS EC2 • Apache Tomcat',
-          logs: ['[tomcat] Deploying java-app-1.0.war to AWS EC2 Tomcat...', '[aws-ec2] Application live & responding HTTP 200 OK']
+          title: 'deploy-container',
+          label: 'Docker / Tomcat',
+          desc: 'Replaces old container j1 and starts the new Tomcat container on port 5000:8080.',
+          meta: 'Container: j1 • Port: 5000:8080',
+          logs: ['[deploy] docker rm j1 -f || true', '[deploy] docker run -d --name j1 -p 5000:8080 sadik18/java:v1', '[aws-ec2] Java app live on :5000']
         }
       ]
     }
   };
 
-  let activePipelineKey = 'foodie';
+  let activePipelineKey = 'nodejs';
   let isSimRunning = false;
   let simTimers = [];
 
@@ -513,7 +577,7 @@
     });
 
     terminalBody.innerHTML = '';
-    appendLog(`[ready] Loaded ${key === 'foodie' ? 'Foodie DevSecOps' : 'Java App CI/CD'} pipeline (${data.stages.length} stages).`, 'log-dim');
+    appendLog(`[ready] Loaded ${key === 'nodejs' ? 'Node.js DevSecOps' : 'Java App DevSecOps'} pipeline (${data.stages.length} stages).`, 'log-dim');
     inspectStage(data.stages[0], 0);
   }
 
@@ -600,7 +664,7 @@
     });
   });
 
-  renderPipeline('foodie');
+  renderPipeline('nodejs');
 
   /* ------------------------------------------------------------------------
      7. Skills Matrix Rendering
