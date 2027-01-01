@@ -288,7 +288,7 @@
           </div>
           <h3>CI/CD Pipeline for Java Web App Deployment</h3>
           <p class="project-desc">
-            10-stage automated Jenkins pipeline to clean workspace, build, analyze, scan, publish artifacts, containerize, and deploy a Java/Tomcat web app onto AWS EC2.
+            10-stage automated Jenkins pipeline to clean workspace, build, analyze, scan, publish artifacts, containerize, and deploy a Java web app onto AWS EC2.
           </p>
           <ul class="project-highlights">
             <li>Automated <strong>Maven</strong> WAR build, <strong>SonarQube (SAST)</strong> quality analysis, and <strong>Trivy</strong> filesystem vulnerability scan.</li>
@@ -296,7 +296,7 @@
             <li>Built Docker image (<code>sadik18/java:v1</code>), scanned with <strong>Trivy</strong>, pushed to <strong>Docker Hub</strong>, and deployed container on port <code>5000:8080</code>.</li>
           </ul>
           <div class="tech-chips">
-            <span>Jenkins</span><span>Maven</span><span>SonarQube</span><span>Trivy</span><span>Nexus</span><span>Docker</span><span>Tomcat</span>
+            <span>Jenkins</span><span>Maven</span><span>SonarQube</span><span>Trivy</span><span>Nexus</span><span>Docker</span><span>AWS EC2</span>
           </div>
           <div class="project-links">
             <a href="https://github.com/G-Sadik/java-app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
@@ -317,15 +317,15 @@
           </div>
           <h3>Multi-Tier Kubernetes Cluster on AWS with kOps</h3>
           <p class="project-desc">
-            Provisioned a production-style multi-node Kubernetes cluster on AWS EC2 using kOps and S3 state storage, deploying containerized frontend and Tomcat backend tiers via declarative YAML manifests.
+            Provisioned a production-style multi-node Kubernetes cluster on AWS EC2 using kOps and S3 state storage, deploying containerized frontend and Java backend tiers via declarative YAML manifests.
           </p>
           <ul class="project-highlights">
             <li>Provisioned control plane &amp; worker nodes with <strong>kOps</strong> and <strong>Amazon S3</strong> state management, IAM, and Security Groups.</li>
-            <li>Deployed custom frontend &amp; <strong>Apache Tomcat</strong> backend images from Docker Hub onto Kubernetes Pods.</li>
+            <li>Deployed custom frontend &amp; <strong>Java backend</strong> images from Docker Hub onto Kubernetes Pods.</li>
             <li>Configured NodePort Services (<code>31100</code>, <code>31200</code>) and AWS SG rules (<code>31000–32000/TCP</code>), and debugged <code>targetPort</code> mismatches via <code>kubectl logs</code> &amp; <code>get endpoints</code>.</li>
           </ul>
           <div class="tech-chips">
-            <span>Kubernetes</span><span>kOps</span><span>AWS S3/EC2</span><span>Docker</span><span>Tomcat</span><span>YAML</span>
+            <span>Kubernetes</span><span>kOps</span><span>AWS S3/EC2</span><span>Docker</span><span>YAML</span>
           </div>
           <div class="project-links">
             <button class="btn btn-secondary btn-sm" data-simulate="k8s">
@@ -552,6 +552,6 @@ Looking forward to hearing from you!</textarea>
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

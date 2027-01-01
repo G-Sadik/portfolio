@@ -289,7 +289,7 @@
     track.innerHTML = renderSet() + renderSet();
   }
 
-  buildMarquee('marquee-track-1', ['jenkins', 'maven', 'git', 'github', 'docker', 'dockercompose', 'kubernetes', 'aws', 'tomcat']);
+  buildMarquee('marquee-track-1', ['jenkins', 'maven', 'git', 'github', 'docker', 'dockercompose', 'kubernetes', 'aws']);
   buildMarquee('marquee-track-2', ['sonarqube', 'owasp', 'trivy', 'wazuh', 'nexus', 'linux', 'python', 'bash']);
 
   /* ------------------------------------------------------------------------
@@ -480,7 +480,7 @@
           tool: 'docker',
           title: 'docker-img',
           label: 'Docker Build',
-          desc: 'Packages the built WAR into a Tomcat container image using dockerfile.',
+          desc: 'Packages the built WAR into a Java container image using dockerfile.',
           meta: 'Image: sadik18/java:v1',
           logs: ['[docker] Executing: docker build -f dockerfile -t sadik18/java:v1 .', '[docker] Successfully tagged sadik18/java:v1']
         },
@@ -488,7 +488,7 @@
           tool: 'trivy',
           title: 'image-scan',
           label: 'Trivy Image',
-          desc: 'Scans the Tomcat container image before pushing to Docker Hub.',
+          desc: 'Scans the Java container image before pushing to Docker Hub.',
           meta: 'Command: trivy image sadik18/java:v1',
           logs: ['[trivy] Scanning image sadik18/java:v1...', '[trivy] Image vulnerability scan completed']
         },
@@ -501,10 +501,10 @@
           logs: ['[dockerhub] Pushing sadik18/java:v1...', '[dockerhub] Image pushed successfully']
         },
         {
-          tool: 'tomcat',
+          tool: 'aws',
           title: 'deploy-container',
-          label: 'Docker / Tomcat',
-          desc: 'Replaces old container j1 and starts the new Tomcat container on port 5000:8080.',
+          label: 'AWS EC2',
+          desc: 'Replaces old container j1 and starts the new Java container on port 5000:8080.',
           meta: 'Container: j1 • Port: 5000:8080',
           logs: ['[deploy] docker rm j1 -f || true', '[deploy] docker run -d --name j1 -p 5000:8080 sadik18/java:v1', '[aws-ec2] Java app live on :5000']
         }
@@ -534,9 +534,9 @@
           tool: 'docker',
           title: 'Docker Hub Pull',
           label: 'Custom Images',
-          desc: 'Pulls custom containerized frontend and Apache Tomcat Java backend images from Docker Hub.',
-          meta: 'Tiers: Frontend + Apache Tomcat',
-          logs: ['[dockerhub] Pulling custom frontend image...', '[dockerhub] Pulling custom Apache Tomcat Java backend image...']
+          desc: 'Pulls custom containerized frontend and Java backend images from Docker Hub.',
+          meta: 'Tiers: Frontend + Java Backend',
+          logs: ['[dockerhub] Pulling custom frontend image...', '[dockerhub] Pulling custom Java backend image...']
         },
         {
           tool: 'bash',
@@ -544,15 +544,15 @@
           label: 'kubectl apply',
           desc: 'Applies declarative Kubernetes YAML manifests to deploy multi-tier Pods onto worker nodes.',
           meta: 'Command: kubectl apply -f .',
-          logs: ['[kubectl] deployment.apps/frontend created', '[kubectl] deployment.apps/tomcat-backend created']
+          logs: ['[kubectl] deployment.apps/frontend created', '[kubectl] deployment.apps/backend created']
         },
         {
           tool: 'kubernetes',
           title: 'NodePort Services',
           label: '31100 & 31200',
-          desc: 'Creates NodePort Services with matching label selectors to expose frontend and Tomcat externally.',
-          meta: 'Ports: 31100 (Frontend) • 31200 (Tomcat)',
-          logs: ['[svc] service/frontend-svc exposed on NodePort 31100', '[svc] service/tomcat-svc exposed on NodePort 31200']
+          desc: 'Creates NodePort Services with matching label selectors to expose frontend and backend externally.',
+          meta: 'Ports: 31100 (Frontend) • 31200 (Backend)',
+          logs: ['[svc] service/frontend-svc exposed on NodePort 31100', '[svc] service/backend-svc exposed on NodePort 31200']
         },
         {
           tool: 'aws',
@@ -567,16 +567,16 @@
           title: 'Debug & Align',
           label: 'kubectl logs',
           desc: 'Inspects Pod logs, describe svc, and endpoints to fix targetPort mismatches (80 & 8080).',
-          meta: 'targetPort: 80 (Frontend) • 8080 (Tomcat)',
-          logs: ['[debug] kubectl get endpoints & kubectl describe svc...', '[fix] Aligned targetPort -> Frontend:80, Tomcat:8080']
+          meta: 'targetPort: 80 (Frontend) • 8080 (Backend)',
+          logs: ['[debug] kubectl get endpoints & kubectl describe svc...', '[fix] Aligned targetPort -> Frontend:80, Backend:8080']
         },
         {
-          tool: 'tomcat',
+          tool: 'kubernetes',
           title: 'Multi-Tier Live',
           label: 'Pods Healthy',
-          desc: 'Both frontend and Tomcat Java backend Pods are running and reachable via NodePorts.',
+          desc: 'Both frontend and Java backend Pods are running and reachable via NodePorts.',
           meta: 'Status: Ready (2/2 tiers online)',
-          logs: ['[k8s] Frontend healthy on :31100', '[k8s] Backend (Tomcat) healthy on :31200 — deployment complete']
+          logs: ['[k8s] Frontend healthy on :31100', '[k8s] Backend healthy on :31200 — deployment complete']
         }
       ]
     }
@@ -783,7 +783,6 @@
         { key: 'docker', label: 'Docker' },
         { key: 'dockercompose', label: 'Docker Compose' },
         { key: 'docker', label: 'Docker Hub' },
-        { key: 'tomcat', label: 'Apache Tomcat' },
         { key: 'bash', label: 'YAML Manifests' }
       ]
     },
