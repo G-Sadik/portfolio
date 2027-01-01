@@ -24,8 +24,8 @@
     kubernetes: {
       name: 'Kubernetes',
       tag: 'Orchestration',
-      color: '#60a5fa',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 6.5 21 15.5 15 21.5 9 21.5 3 15.5 4 6.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v4.3M18.5 9l-3.7 2M16.5 18l-2.6-3.4M7.5 18l2.6-3.4M5.5 9l3.7 2"/></svg>`
+      color: '#38bdf8',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 6.5 21 15.5 15 21.5 9 21.5 3 15.5 4 6.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v4.3M18.5 9l-3.7 2M16.5 18l-2.6-3.4M7.5 18l2.6-3.4M5.5 9l3.7 2"/></svg>`
     },
     aws: {
       name: 'AWS EC2',
@@ -36,8 +36,8 @@
     sonarqube: {
       name: 'SonarQube',
       tag: 'SAST Gate',
-      color: '#00f0ff',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="1.9" stroke-linecap="round"><path d="M4 19a11 11 0 0 1 11-11"/><path d="M4 15a7 7 0 0 1 7-7"/><path d="M4 11a3 3 0 0 1 3-3"/><circle cx="17" cy="17" r="2.2" fill="#00f0ff"/></svg>`
+      color: '#38bdf8',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"><path d="M4 19a11 11 0 0 1 11-11"/><path d="M4 15a7 7 0 0 1 7-7"/><path d="M4 11a3 3 0 0 1 3-3"/><circle cx="17" cy="17" r="2.2" fill="#38bdf8"/></svg>`
     },
     owasp: {
       name: 'OWASP Check',
@@ -96,8 +96,8 @@
     python: {
       name: 'Python',
       tag: 'Scripting',
-      color: '#60a5fa',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-4 2-4 4v2h8V7c0-2 0-4-4-4Z"/><path d="M12 21c4 0 4-2 4-4v-2H8v2c0 2 0 4 4 4Z"/><path d="M6 9a3 3 0 0 0-3 3v1a3 3 0 0 0 3 3h2V9H6Z"/><path d="M18 9a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-2V9h2Z"/></svg>`
+      color: '#38bdf8',
+      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-4 2-4 4v2h8V7c0-2 0-4-4-4Z"/><path d="M12 21c4 0 4-2 4-4v-2H8v2c0 2 0 4 4 4Z"/><path d="M6 9a3 3 0 0 0-3 3v1a3 3 0 0 0 3 3h2V9H6Z"/><path d="M18 9a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-2V9h2Z"/></svg>`
     },
     bash: {
       name: 'Bash / Shell',
