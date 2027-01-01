@@ -75,12 +75,6 @@
       color: '#facc15',
       svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m5 0h5"/></svg>`
     },
-    wazuh: {
-      name: 'Wazuh SIEM',
-      tag: 'Monitoring',
-      color: '#38bdf8',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12h2.2l1.8-4 2.2 8 1.6-4h1.7"/></svg>`
-    },
     nexus: {
       name: 'Nexus',
       tag: 'Artifacts',
@@ -880,11 +874,11 @@
       const name = document.getElementById('sender-name').value.trim();
       const subject = document.getElementById('mail-subject').value.trim();
       const message = document.getElementById('mail-message').value.trim();
-      const signoff = name ? `\n\nBest regards,\n${name}` : `\n\nBest regards,\n[Your Name]\n[Company Name]`;
+      const signoff = name ? `\n\n— ${name}` : '';
       const body = `${message}${signoff}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=gosaripallisadikvalli@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-      showToast('Opening pre-filled interview invite in Gmail...');
+      showToast('Opening Gmail compose in a new tab...');
     });
   }
 
