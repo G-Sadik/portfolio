@@ -130,7 +130,7 @@
       y: (Math.random() - 0.5) * 1100,
       z: Math.random() * 900 + 100,
       vz: 0.35 + Math.random() * 0.65,
-      color: Math.random() > 0.45 ? '0,240,255' : '16,185,129'
+      color: Math.random() > 0.35 ? '56,189,248' : '148,163,184'
     }));
 
     function resize() {
@@ -184,7 +184,7 @@
             ctx.beginPath();
             ctx.moveTo(projected[i].sx, projected[i].sy);
             ctx.lineTo(projected[j].sx, projected[j].sy);
-            ctx.strokeStyle = `rgba(0,240,255,${(1 - dist / 115) * 0.14})`;
+            ctx.strokeStyle = `rgba(56,189,248,${(1 - dist / 115) * 0.1})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
