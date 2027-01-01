@@ -534,9 +534,9 @@
           tool: 'docker',
           title: 'Docker Hub Pull',
           label: 'Custom Images',
-          desc: 'Pulls custom containerized Nginx frontend and Apache Tomcat Java backend images from Docker Hub.',
-          meta: 'Tiers: Nginx + Apache Tomcat',
-          logs: ['[dockerhub] Pulling custom Nginx frontend image...', '[dockerhub] Pulling custom Apache Tomcat Java backend image...']
+          desc: 'Pulls custom containerized frontend and Apache Tomcat Java backend images from Docker Hub.',
+          meta: 'Tiers: Frontend + Apache Tomcat',
+          logs: ['[dockerhub] Pulling custom frontend image...', '[dockerhub] Pulling custom Apache Tomcat Java backend image...']
         },
         {
           tool: 'bash',
@@ -544,15 +544,15 @@
           label: 'kubectl apply',
           desc: 'Applies declarative Kubernetes YAML manifests to deploy multi-tier Pods onto worker nodes.',
           meta: 'Command: kubectl apply -f .',
-          logs: ['[kubectl] deployment.apps/nginx-frontend created', '[kubectl] deployment.apps/tomcat-backend created']
+          logs: ['[kubectl] deployment.apps/frontend created', '[kubectl] deployment.apps/tomcat-backend created']
         },
         {
           tool: 'kubernetes',
           title: 'NodePort Services',
           label: '31100 & 31200',
-          desc: 'Creates NodePort Services with matching label selectors to expose Nginx and Tomcat externally.',
-          meta: 'Ports: 31100 (Nginx) • 31200 (Tomcat)',
-          logs: ['[svc] service/nginx-svc exposed on NodePort 31100', '[svc] service/tomcat-svc exposed on NodePort 31200']
+          desc: 'Creates NodePort Services with matching label selectors to expose frontend and Tomcat externally.',
+          meta: 'Ports: 31100 (Frontend) • 31200 (Tomcat)',
+          logs: ['[svc] service/frontend-svc exposed on NodePort 31100', '[svc] service/tomcat-svc exposed on NodePort 31200']
         },
         {
           tool: 'aws',
@@ -567,16 +567,16 @@
           title: 'Debug & Align',
           label: 'kubectl logs',
           desc: 'Inspects Pod logs, describe svc, and endpoints to fix targetPort mismatches (80 & 8080).',
-          meta: 'targetPort: 80 (Nginx) • 8080 (Tomcat)',
-          logs: ['[debug] kubectl get endpoints & kubectl describe svc...', '[fix] Aligned targetPort -> Nginx:80, Tomcat:8080']
+          meta: 'targetPort: 80 (Frontend) • 8080 (Tomcat)',
+          logs: ['[debug] kubectl get endpoints & kubectl describe svc...', '[fix] Aligned targetPort -> Frontend:80, Tomcat:8080']
         },
         {
           tool: 'tomcat',
           title: 'Multi-Tier Live',
           label: 'Pods Healthy',
-          desc: 'Both Nginx frontend and Tomcat Java backend Pods are running and reachable via NodePorts.',
+          desc: 'Both frontend and Tomcat Java backend Pods are running and reachable via NodePorts.',
           meta: 'Status: Ready (2/2 tiers online)',
-          logs: ['[k8s] Frontend (Nginx) healthy on :31100', '[k8s] Backend (Tomcat) healthy on :31200 — deployment complete']
+          logs: ['[k8s] Frontend healthy on :31100', '[k8s] Backend (Tomcat) healthy on :31200 — deployment complete']
         }
       ]
     }
@@ -784,7 +784,7 @@
         { key: 'dockercompose', label: 'Docker Compose' },
         { key: 'docker', label: 'Docker Hub' },
         { key: 'tomcat', label: 'Apache Tomcat' },
-        { key: 'bash', label: 'Nginx & YAML' }
+        { key: 'bash', label: 'YAML Manifests' }
       ]
     },
     {
