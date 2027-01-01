@@ -200,7 +200,7 @@
      ------------------------------------------------------------------------ */
   const orbitNodesEl = document.getElementById('orbit-nodes');
   const orbitScene = document.getElementById('orbit-scene');
-  const orbitKeys = ['jenkins', 'docker', 'kubernetes', 'aws', 'sonarqube', 'owasp', 'trivy', 'git', 'maven', 'linux', 'wazuh', 'python'];
+  const orbitKeys = ['jenkins', 'docker', 'kubernetes', 'aws', 'sonarqube', 'owasp', 'trivy', 'git', 'maven', 'linux', 'nexus', 'python'];
 
   if (orbitNodesEl) {
     const nodes = orbitKeys.map((key, idx) => {
@@ -290,7 +290,7 @@
   }
 
   buildMarquee('marquee-track-1', ['jenkins', 'maven', 'git', 'github', 'docker', 'dockercompose', 'kubernetes', 'aws']);
-  buildMarquee('marquee-track-2', ['sonarqube', 'owasp', 'trivy', 'wazuh', 'nexus', 'linux', 'python', 'bash']);
+  buildMarquee('marquee-track-2', ['sonarqube', 'owasp', 'trivy', 'nexus', 'linux', 'python', 'bash', 'github']);
 
   /* ------------------------------------------------------------------------
      5. Hero Typing Terminal Command Cycler
