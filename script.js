@@ -429,6 +429,14 @@
       terminalTitle: 'jenkins@aws-ec2:~/java-app',
       stages: [
         {
+          tool: 'jenkins',
+          title: 'cleanWS',
+          label: 'Jenkins',
+          desc: 'Cleans the Jenkins workspace before starting a fresh automated Java build.',
+          meta: 'Step: cleanWs()',
+          logs: ['[jenkins] Cleaning workspace before build...']
+        },
+        {
           tool: 'git',
           title: 'code',
           label: 'GitHub',
@@ -501,6 +509,76 @@
           logs: ['[deploy] docker rm j1 -f || true', '[deploy] docker run -d --name j1 -p 5000:8080 sadik18/java:v1', '[aws-ec2] Java app live on :5000']
         }
       ]
+    },
+    k8s: {
+      repo: null,
+      terminalTitle: 'admin@kops-aws:~/k8s-multitier',
+      stages: [
+        {
+          tool: 'aws',
+          title: 'IAM & S3 State',
+          label: 'AWS S3 / IAM',
+          desc: 'Configures IAM permissions and creates an Amazon S3 bucket to store kOps cluster state.',
+          meta: 'State Store: s3://kops-state-store',
+          logs: ['[aws] Verifying IAM role & S3 bucket for kOps state...', '[aws] S3 bucket versioning enabled & ready']
+        },
+        {
+          tool: 'kubernetes',
+          title: 'kOps Cluster',
+          label: 'kOps on EC2',
+          desc: 'Provisions dedicated control plane and worker nodes across AWS EC2 instances using kOps.',
+          meta: 'Command: kops create & update cluster --yes',
+          logs: ['[kops] Provisioning control-plane & worker EC2 nodes...', '[kops] Cluster validation passed — all nodes Ready']
+        },
+        {
+          tool: 'docker',
+          title: 'Docker Hub Pull',
+          label: 'Custom Images',
+          desc: 'Pulls custom containerized Nginx frontend and Apache Tomcat Java backend images from Docker Hub.',
+          meta: 'Tiers: Nginx + Apache Tomcat',
+          logs: ['[dockerhub] Pulling custom Nginx frontend image...', '[dockerhub] Pulling custom Apache Tomcat Java backend image...']
+        },
+        {
+          tool: 'bash',
+          title: 'YAML Manifests',
+          label: 'kubectl apply',
+          desc: 'Applies declarative Kubernetes YAML manifests to deploy multi-tier Pods onto worker nodes.',
+          meta: 'Command: kubectl apply -f .',
+          logs: ['[kubectl] deployment.apps/nginx-frontend created', '[kubectl] deployment.apps/tomcat-backend created']
+        },
+        {
+          tool: 'kubernetes',
+          title: 'NodePort Services',
+          label: '31100 & 31200',
+          desc: 'Creates NodePort Services with matching label selectors to expose Nginx and Tomcat externally.',
+          meta: 'Ports: 31100 (Nginx) • 31200 (Tomcat)',
+          logs: ['[svc] service/nginx-svc exposed on NodePort 31100', '[svc] service/tomcat-svc exposed on NodePort 31200']
+        },
+        {
+          tool: 'aws',
+          title: 'Security Groups',
+          label: 'AWS EC2 SG',
+          desc: 'Configures AWS EC2 Security Group inbound rules to allow external NodePort traffic.',
+          meta: 'Inbound Rule: 31000–32000 / TCP',
+          logs: ['[aws-sg] Allowing inbound TCP 31000–32000 on worker nodes', '[aws-sg] External traffic routing active']
+        },
+        {
+          tool: 'linux',
+          title: 'Debug & Align',
+          label: 'kubectl logs',
+          desc: 'Inspects Pod logs, describe svc, and endpoints to fix targetPort mismatches (80 & 8080).',
+          meta: 'targetPort: 80 (Nginx) • 8080 (Tomcat)',
+          logs: ['[debug] kubectl get endpoints & kubectl describe svc...', '[fix] Aligned targetPort -> Nginx:80, Tomcat:8080']
+        },
+        {
+          tool: 'tomcat',
+          title: 'Multi-Tier Live',
+          label: 'Pods Healthy',
+          desc: 'Both Nginx frontend and Tomcat Java backend Pods are running and reachable via NodePorts.',
+          meta: 'Status: Ready (2/2 tiers online)',
+          logs: ['[k8s] Frontend (Nginx) healthy on :31100', '[k8s] Backend (Tomcat) healthy on :31200 — deployment complete']
+        }
+      ]
     }
   };
 
@@ -550,7 +628,12 @@
     const data = PIPELINES[key];
     if (!stagesContainer || !data) return;
 
-    repoLink.href = data.repo;
+    if (data.repo) {
+      repoLink.href = data.repo;
+      repoLink.style.display = '';
+    } else {
+      repoLink.style.display = 'none';
+    }
     terminalTitle.textContent = data.terminalTitle;
     terminalStatus.textContent = 'IDLE';
     terminalStatus.className = 'terminal-status mono';
@@ -576,8 +659,13 @@
       stagesContainer.appendChild(node);
     });
 
+    const labels = {
+      nodejs: 'Node.js DevSecOps',
+      java: 'Java App DevSecOps',
+      k8s: 'Kubernetes (kOps on AWS)'
+    };
     terminalBody.innerHTML = '';
-    appendLog(`[ready] Loaded ${key === 'nodejs' ? 'Node.js DevSecOps' : 'Java App DevSecOps'} pipeline (${data.stages.length} stages).`, 'log-dim');
+    appendLog(`[ready] Loaded ${labels[key] || key} pipeline (${data.stages.length} stages).`, 'log-dim');
     inspectStage(data.stages[0], 0);
   }
 

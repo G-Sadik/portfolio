@@ -186,6 +186,9 @@
           <button class="pipeline-tab" role="tab" aria-selected="false" data-pipeline="java">
             Java App DevSecOps Pipeline
           </button>
+          <button class="pipeline-tab" role="tab" aria-selected="false" data-pipeline="k8s">
+            Kubernetes (kOps on AWS)
+          </button>
         </div>
 
         <div class="pipeline-actions">
@@ -285,7 +288,7 @@
           </div>
           <h3>CI/CD Pipeline for Java Web App Deployment</h3>
           <p class="project-desc">
-            9-stage automated Jenkins pipeline to build, analyze, scan, publish artifacts, containerize, and deploy a Java/Tomcat web app onto AWS EC2.
+            10-stage automated Jenkins pipeline to clean workspace, build, analyze, scan, publish artifacts, containerize, and deploy a Java/Tomcat web app onto AWS EC2.
           </p>
           <ul class="project-highlights">
             <li>Automated <strong>Maven</strong> WAR build, <strong>SonarQube (SAST)</strong> quality analysis, and <strong>Trivy</strong> filesystem vulnerability scan.</li>
@@ -325,9 +328,9 @@
             <span>Kubernetes</span><span>kOps</span><span>AWS S3/EC2</span><span>Docker</span><span>Nginx</span><span>Tomcat</span><span>YAML</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              Explore GitHub &nearr;
-            </a>
+            <button class="btn btn-secondary btn-sm" data-simulate="k8s">
+              Simulate Pipeline &uarr;
+            </button>
             <a href="#contact" class="btn btn-outline btn-sm">
               Discuss Architecture &rarr;
             </a>
