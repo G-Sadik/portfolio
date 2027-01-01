@@ -673,7 +673,7 @@
     {
       title: 'Cloud & Infrastructure',
       items: [
-        { key: 'aws', label: 'AWS EC2' },
+        { key: 'aws', label: 'AWS (EC2, S3, SG, IAM)' },
         { key: 'linux', label: 'Linux Administration' }
       ]
     },
@@ -684,27 +684,28 @@
         { key: 'maven', label: 'Maven' },
         { key: 'git', label: 'Git' },
         { key: 'github', label: 'GitHub' },
-        { key: 'nexus', label: 'Sonatype Nexus' }
+        { key: 'nexus', label: 'Sonatype Nexus 3' }
       ]
     },
     {
       title: 'Containers & Orchestration',
       items: [
+        { key: 'kubernetes', label: 'Kubernetes' },
+        { key: 'kubernetes', label: 'kOps' },
         { key: 'docker', label: 'Docker' },
         { key: 'dockercompose', label: 'Docker Compose' },
         { key: 'docker', label: 'Docker Hub' },
-        { key: 'kubernetes', label: 'Kubernetes' },
-        { key: 'tomcat', label: 'Apache Tomcat' }
+        { key: 'tomcat', label: 'Apache Tomcat' },
+        { key: 'bash', label: 'Nginx & YAML' }
       ]
     },
     {
-      title: 'DevSecOps & Monitoring',
+      title: 'DevSecOps & Security',
       items: [
         { key: 'sonarqube', label: 'SonarQube (SAST)' },
         { key: 'owasp', label: 'OWASP Dependency-Check' },
-        { key: 'trivy', label: 'Trivy Scanner' },
-        { key: 'wazuh', label: 'Wazuh (SIEM)' },
-        { key: 'linux', label: 'Log Analysis' }
+        { key: 'trivy', label: 'Trivy (FS & Image)' },
+        { key: 'owasp', label: 'Container Hardening' }
       ]
     },
     {

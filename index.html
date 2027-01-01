@@ -37,7 +37,7 @@
         <li><a href="#pipelines">Pipelines</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#experience">Training</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -74,7 +74,7 @@
           SADIK <span class="gradient-text">VALI G</span>
         </h1>
         <p class="hero-role">
-          Entry-Level DevOps Engineer &mdash; CI/CD, DevSecOps &amp; Cloud Automation
+          Entry-Level DevOps Engineer &mdash; CI/CD, DevSecOps, Kubernetes &amp; AWS Cloud
         </p>
 
         <div class="terminal-line" aria-live="polite">
@@ -84,9 +84,10 @@
         </div>
 
         <p class="hero-summary">
-          Computer Science Engineering fresher passionate about automating software delivery and hardening cloud infrastructure.
-          Hands-on with <strong>Jenkins</strong>, <strong>Maven</strong>, <strong>Docker</strong>, <strong>Kubernetes</strong>, <strong>AWS EC2</strong>,
-          and automated security gates using <strong>SonarQube</strong>, <strong>OWASP Dependency-Check</strong>, and <strong>Trivy</strong>.
+          Computer Science Engineering fresher specializing in DevOps, DevSecOps, Kubernetes, and AWS cloud automation.
+          Hands-on provisioning multi-node Kubernetes clusters with <strong>kOps</strong>, building multi-stage <strong>Jenkins</strong> CI/CD pipelines with
+          <strong>Docker</strong>, <strong>Maven</strong>, and <strong>AWS EC2</strong>, and enforcing automated security gates using
+          <strong>SonarQube</strong>, <strong>OWASP Dependency-Check</strong>, and <strong>Trivy</strong>.
         </p>
 
         <div class="hero-cta">
@@ -111,7 +112,7 @@
         <div class="hero-stats">
           <div class="stat">
             <span class="stat-val">3+</span>
-            <span class="stat-lbl">DevSecOps &amp; CI/CD Projects</span>
+            <span class="stat-lbl">DevSecOps &amp; K8s Projects</span>
           </div>
           <div class="stat">
             <span class="stat-val">12+</span>
@@ -308,20 +309,20 @@
         <article class="project-card tilt-card reveal">
           <div class="card-glare" aria-hidden="true"></div>
           <div class="project-top">
-            <span class="project-badge mono">SIEM &bull; SECURITY</span>
+            <span class="project-badge mono">KUBERNETES &bull; AWS</span>
             <span class="project-num mono">03</span>
           </div>
-          <h3>Mini SOC &amp; Centralized Log Analysis Dashboard</h3>
+          <h3>Multi-Tier Kubernetes Cluster on AWS with kOps</h3>
           <p class="project-desc">
-            Deployed and configured a centralized Wazuh SIEM environment on Linux to monitor authentication events, aggregate logs, and triage security anomalies.
+            Provisioned a production-style multi-node Kubernetes cluster on AWS EC2 using kOps and S3 state storage, deploying containerized Nginx and Tomcat tiers via declarative YAML manifests.
           </p>
           <ul class="project-highlights">
-            <li>Configured <strong>Wazuh SIEM</strong> on Linux to centralize security logs across multiple systems.</li>
-            <li>Built monitoring dashboards to track security events and surface suspicious activity faster.</li>
-            <li>Investigated simulated security anomalies via Linux authentication and system log analysis.</li>
+            <li>Provisioned control plane &amp; worker nodes with <strong>kOps</strong> and <strong>Amazon S3</strong> state management, IAM, and Security Groups.</li>
+            <li>Deployed custom <strong>Nginx</strong> frontend &amp; <strong>Apache Tomcat</strong> backend images from Docker Hub onto Kubernetes Pods.</li>
+            <li>Configured NodePort Services (<code>31100</code>, <code>31200</code>) and AWS SG rules (<code>31000–32000/TCP</code>), and debugged <code>targetPort</code> mismatches via <code>kubectl logs</code> &amp; <code>get endpoints</code>.</li>
           </ul>
           <div class="tech-chips">
-            <span>Wazuh SIEM</span><span>Linux</span><span>Log Analysis</span><span>SOC Monitoring</span>
+            <span>Kubernetes</span><span>kOps</span><span>AWS S3/EC2</span><span>Docker</span><span>Nginx</span><span>Tomcat</span><span>YAML</span>
           </div>
           <div class="project-links">
             <a href="https://github.com/G-Sadik" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
@@ -352,7 +353,7 @@
     <section class="section container" id="experience">
       <div class="section-header reveal">
         <span class="eyebrow mono">// JOURNEY</span>
-        <h2>Experience &amp; <span class="gradient-text">Training</span></h2>
+        <h2>Hands-On <span class="gradient-text">Training</span></h2>
       </div>
 
       <div class="timeline">
@@ -362,29 +363,13 @@
             <div class="card-glare" aria-hidden="true"></div>
             <div class="timeline-meta mono">
               <span class="badge-live">ONGOING</span>
-              <span>QSpiders</span>
+              <span>QSpiders, Bangalore</span>
             </div>
-            <h3>DevOps Training</h3>
+            <h3>DevOps &amp; AWS Training</h3>
             <ul>
-              <li>Hands-on training in DevOps tools and practices, including Linux, Git, Jenkins, Maven, Docker, and AWS EC2.</li>
-              <li>Practicing building and deploying CI/CD pipelines with integrated security scanning tools like SonarQube, OWASP Dependency-Check, and Trivy.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="timeline-item reveal">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-card tilt-card">
-            <div class="card-glare" aria-hidden="true"></div>
-            <div class="timeline-meta mono">
-              <span>JUN 2024 &ndash; JUL 2024</span>
-              <span>Anshinfo Tech &bull; Mohali, India</span>
-            </div>
-            <h3>Cybersecurity &amp; Ethical Hacking Intern</h3>
-            <ul>
-              <li>Executed vulnerability assessments and penetration testing exercises on controlled test environments using standard security tools.</li>
-              <li>Analyzed Linux system logs and security events to identify potential threats and document remediation steps.</li>
-              <li>Applied networking and cryptography fundamentals to evaluate secure network configurations.</li>
+              <li>Intensive hands-on training across Linux administration, Git/GitHub branching, Maven builds, Jenkins declarative pipelines, and containerization with Docker &amp; Docker Compose.</li>
+              <li>Provisioning and managing AWS infrastructure (EC2, S3, IAM, Security Groups), including multi-node Kubernetes clusters with kOps and declarative YAML manifests.</li>
+              <li>Implementing DevSecOps quality and security gates using SonarQube (SAST), OWASP Dependency-Check (SCA), and Trivy (FS &amp; container image scanning).</li>
             </ul>
           </div>
         </article>
